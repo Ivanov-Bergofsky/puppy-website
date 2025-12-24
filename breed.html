@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breed Explorer | PATRONA Encyclopedia</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #d4a373;
+            --dark-brown: #582f0e;
+            --cream: #fefae0;
+            --soft-white: #ffffff;
+            --accent: #bc6c25;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar {
+            background-color: var(--soft-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Banner */
+        .page-header {
+            background: linear-gradient(rgba(88, 47, 14, 0.8), rgba(88, 47, 14, 0.8)), url('https://images.unsplash.com/photo-1530281739861-6a1960d1e156?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0 60px;
+            color: white;
+            text-align: center;
+        }
+
+        /* Filters Sidebar */
+        .filter-sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 100px;
+        }
+
+        .breed-detail-card {
+            border: none;
+            border-radius: 20px;
+            background: white;
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+        }
+
+        @media (max-width: 768px) {
+            .breed-detail-card { flex-direction: column; }
+            .breed-image-side { width: 100% !important; height: 250px; }
+        }
+
+        .breed-image-side {
+            width: 40%;
+            object-fit: cover;
+        }
+
+        .breed-content-side {
+            width: 60%;
+            padding: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .breed-content-side { width: 100%; }
+        }
+
+        .stat-badge {
+            background: var(--cream);
+            color: var(--dark-brown);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .trait-icon {
+            color: var(--primary-gold);
+            width: 25px;
+        }
+
+        .btn-patrona {
+            background-color: var(--primary-gold);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+
+        .breadcrumb-item a { color: var(--primary-gold); text-decoration: none; }
+
+        footer {
+            background: var(--dark-brown);
+            color: white;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-uppercase fw-bold" href="index.html">
+                <i class="fas fa-paw text-warning"></i> PATRONA
+            </a>
+            <div class="ms-auto">
+                <a href="index.html" class="btn btn-outline-secondary btn-sm rounded-pill">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">Breed Explorer</li>
+                </ol>
+            </nav>
+            <h1 class="display-4 fw-bold">Detailed Breed Directory</h1>
+            <p class="lead">Exploring characteristics, history, and behavior country by country.</p>
+        </div>
+    </header>
+
+    <div class="container my-5">
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+                <div class="filter-sidebar mb-4">
+                    <h5 class="mb-4 fw-bold"><i class="fas fa-sliders-h me-2"></i> Filter By</h5>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-600">Origin Region</label>
+                        <select class="form-select border-0 bg-light" id="regionFilter">
+                            <option value="all">All Regions</option>
+                            <option value="Europe">Europe</option>
+                            <option value="Asia">Asia</option>
+                            <option value="America">Americas</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-600">Breed Size</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Small" id="sizeSmall" checked>
+                            <label class="form-check-label">Small Breeds</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Medium" id="sizeMedium" checked>
+                            <label class="form-check-label">Medium Breeds</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Large" id="sizeLarge" checked>
+                            <label class="form-check-label">Large Breeds</label>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-patrona w-100" id="applyFilters">Update View</button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="col-lg-9" id="breedContainer">
+                <!-- Breed details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Patrona Puppy Encyclopedia. Detailed Breed Analysis Division.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const breedData = [
+                {
+                    name: "Border Collie",
+                    origin: "Scotland/England",
+                    region: "Europe",
+                    size: "Medium",
+                    lifeSpan: "12-15 years",
+                    behavior: "Workaholic, intense, energetic, and highly intelligent.",
+                    history: "Developed for herding livestock, especially sheep, in the hilly border country between Scotland and England.",
+                    image: "https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    name: "Akita Inu",
+                    origin: "Japan",
+                    region: "Asia",
+                    size: "Large",
+                    lifeSpan: "10-12 years",
+                    behavior: "Dignified, courageous, and profoundly loyal to family.",
+                    history: "Originally a large game hunter in the mountains of northern Japan, now a national treasure.",
+                    image: "https://images.unsplash.com/photo-1591768575198-88dac53fbd0a?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    name: "Cavalier King Charles Spaniel",
+                    origin: "United Kingdom",
+                    region: "Europe",
+                    size: "Small",
+                    lifeSpan: "12-15 years",
+                    behavior: "Affectionate, graceful, and gentle lap dog.",
+                    history: "The favorite lap dog of British royalty, specifically named after King Charles II.",
+                    image: "https://images.unsplash.com/photo-1518914781460-a3adb465edec?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    name: "Labrador Retriever",
+                    origin: "Canada",
+                    region: "America",
+                    size: "Large",
+                    lifeSpan: "10-12 years",
+                    behavior: "Friendly, outgoing, and high-spirited companion.",
+                    history: "Originated in Newfoundland as a water dog and duck retriever for fishermen.",
+                    image: "https://images.unsplash.com/photo-1537204696486-967f1b7198c8?auto=format&fit=crop&w=800&q=80"
+                }
+            ];
+
+            function renderBreeds(filteredList) {
+                const container = $('#breedContainer');
+                container.empty();
+
+                if(filteredList.length === 0) {
+                    container.append('<div class="text-center py-5"><h3>No breeds found matching your criteria.</h3></div>');
+                    return;
+                }
+
+                filteredList.forEach(breed => {
+                    const card = `
+                        <div class="breed-detail-card shadow-sm">
+                            <img src="${breed.image}" class="breed-image-side" alt="${breed.name}">
+                            <div class="breed-content-side">
+                                <div class="mb-2">
+                                    <span class="stat-badge"><i class="fas fa-map-marker-alt me-1"></i> ${breed.origin}</span>
+                                    <span class="stat-badge"><i class="fas fa-arrows-alt-v me-1"></i> ${breed.size}</span>
+                                    <span class="stat-badge"><i class="fas fa-heartbeat me-1"></i> ${breed.lifeSpan}</span>
+                                </div>
+                                <h2 class="h3 fw-bold mb-3">${breed.name}</h2>
+                                <p class="text-muted mb-4">${breed.history}</p>
+                                
+                                <div class="bg-light p-3 rounded-3 mb-3">
+                                    <h6 class="fw-bold mb-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Behavior & Temperament</h6>
+                                    <p class="mb-0 small">${breed.behavior}</p>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-patrona btn-sm">Full Bio</button>
+                                    <button class="btn btn-outline-secondary btn-sm rounded-pill"><i class="fas fa-share-alt"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.append(card);
+                });
+            }
+
+            // Initial render
+            renderBreeds(breedData);
+
+            // Filtering logic
+            $('#applyFilters').click(function() {
+                const region = $('#regionFilter').val();
+                const selectedSizes = [];
+                if($('#sizeSmall').is(':checked')) selectedSizes.push('Small');
+                if($('#sizeMedium').is(':checked')) selectedSizes.push('Medium');
+                if($('#sizeLarge').is(':checked')) selectedSizes.push('Large');
+
+                const filtered = breedData.filter(breed => {
+                    const regionMatch = (region === 'all' || breed.region === region);
+                    const sizeMatch = selectedSizes.includes(breed.size);
+                    return regionMatch && sizeMatch;
+                });
+
+                renderBreeds(filtered);
+            });
+        });
+    </script>
+</body>
+</html>

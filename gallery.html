@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | PATRONA Encyclopedia</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #d4a373;
+            --dark-brown: #582f0e;
+            --cream: #fefae0;
+            --soft-white: #ffffff;
+            --accent: #bc6c25;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar {
+            background-color: var(--soft-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Page Header */
+        .gallery-header {
+            background: var(--dark-brown);
+            padding: 80px 0 40px;
+            color: white;
+            text-align: center;
+        }
+
+        /* Filter Pills */
+        .filter-pills .btn {
+            border-radius: 50px;
+            padding: 8px 25px;
+            margin: 5px;
+            border: 2px solid var(--primary-gold);
+            color: var(--dark-brown);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-pills .btn:hover, .filter-pills .btn.active {
+            background-color: var(--primary-gold);
+            color: white;
+        }
+
+        /* Gallery Grid */
+        .gallery-container {
+            column-count: 3;
+            column-gap: 20px;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 992px) { .gallery-container { column-count: 2; } }
+        @media (max-width: 576px) { .gallery-container { column-count: 1; } }
+
+        .gallery-item {
+            display: inline-block;
+            width: 100%;
+            margin-bottom: 20px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #eee;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+        }
+
+        /* Lightbox Overlay */
+        #lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 40px;
+        }
+
+        #lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            border-radius: 5px;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: var(--dark-brown);
+            color: white;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-uppercase fw-bold" href="index.html">
+                <i class="fas fa-paw text-warning"></i> PATRONA
+            </a>
+            <div class="ms-auto">
+                <a href="index.html" class="btn btn-outline-secondary btn-sm rounded-pill">
+                    <i class="fas fa-arrow-left me-1"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="gallery-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Animal Photography</h1>
+            <p class="lead">Ms. Patrona's exclusive collection of captures from the wild and home.</p>
+            
+            <div class="filter-pills mt-4" id="galleryFilters">
+                <button class="btn active" data-filter="all">All Photos</button>
+                <button class="btn" data-filter="portrait">Portraits</button>
+                <button class="btn" data-filter="action">In Action</button>
+                <button class="btn" data-filter="puppy">Puppies</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Gallery Grid -->
+    <div class="container my-5">
+        <div class="gallery-container" id="photoGrid">
+            <!-- Dynamic Content -->
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img src="" alt="Full View">
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Patrona Puppy Encyclopedia. Photography Division.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const photos = [
+                { category: "portrait", title: "Royal Golden", url: "https://images.unsplash.com/photo-1552053831-71594a27632d" },
+                { category: "action", title: "Forest Sprint", url: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b" },
+                { category: "puppy", title: "Tiny Paws", url: "https://images.unsplash.com/photo-1591160690555-5debfba289f0" },
+                { category: "portrait", title: "Siberian Stare", url: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce" },
+                { category: "puppy", title: "Corgi Nap", url: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee" },
+                { category: "action", title: "Splash Fun", url: "https://images.unsplash.com/photo-1534361960057-19889db9621e" },
+                { category: "portrait", title: "Wise Beagle", url: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8" },
+                { category: "puppy", title: "Lab Puppy", url: "https://images.unsplash.com/photo-1537204696486-967f1b7198c8" },
+                { category: "action", title: "Park Chase", url: "https://images.unsplash.com/photo-1505628346881-b72b27e84530" }
+            ];
+
+            function renderGallery(filter = 'all') {
+                const grid = $('#photoGrid');
+                grid.empty();
+
+                const filtered = filter === 'all' ? photos : photos.filter(p => p.category === filter);
+
+                filtered.forEach(photo => {
+                    const item = `
+                        <div class="gallery-item" data-full="${photo.url}?auto=format&fit=crop&w=1200&q=90">
+                            <img src="${photo.url}?auto=format&fit=crop&w=600&q=80" alt="${photo.title}">
+                            <div class="gallery-caption">
+                                <h6 class="mb-0">${photo.title}</h6>
+                                <small class="text-uppercase">${photo.category}</small>
+                            </div>
+                        </div>
+                    `;
+                    grid.append(item);
+                });
+            }
+
+            renderGallery();
+
+            // Filter logic
+            $('#galleryFilters .btn').click(function() {
+                $('#galleryFilters .btn').removeClass('active');
+                $(this).addClass('active');
+                renderGallery($(this).data('filter'));
+            });
+
+            // Lightbox logic
+            $(document).on('click', '.gallery-item', function() {
+                const src = $(this).data('full');
+                $('#lightbox img').attr('src', src);
+                $('#lightbox').css('display', 'flex');
+                $('body').css('overflow', 'hidden');
+            });
+
+            $('.close-lightbox, #lightbox').click(function(e) {
+                if (e.target !== this && e.target.className !== 'close-lightbox') return;
+                $('#lightbox').fadeOut(300);
+                $('body').css('overflow', 'auto');
+            });
+        });
+    </script>
+</body>
+</html>
